@@ -13,6 +13,23 @@ const nextConfig: NextConfig = {
         destination: "/projects/buzios-buggy/:path*",
         permanent: true,
       },
+      {
+        source: "/Ora",
+        destination: "/Ora/",
+        permanent: true,
+      },
+    ];
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/Ora/",
+        destination: "https://ora-web-two.vercel.app/",
+      },
+      {
+        source: "/Ora/:path*",
+        destination: "https://ora-web-two.vercel.app/:path*",
+      },
     ];
   },
   turbopack: {
