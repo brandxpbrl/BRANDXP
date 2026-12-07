@@ -17,7 +17,9 @@ export function ConditionalNavbar() {
     pathname === "/projects/buzios-buggy" ||
     pathname.startsWith("/projects/buzios-buggy/") ||
     pathname === "/mpe" ||
-    pathname.startsWith("/mpe/")
+    pathname.startsWith("/mpe/") ||
+    pathname === "/Ora" ||
+    pathname.startsWith("/Ora/")
   ) {
     return null;
   }
