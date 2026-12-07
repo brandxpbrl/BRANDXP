@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/Ora/",
-        destination: "https://ora-web-two.vercel.app/",
+        destination: "https://ora-web-two.vercel.app/index.html",
       },
       {
         source: "/Ora/:path*",
