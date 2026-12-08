@@ -64,7 +64,8 @@
 }
 
 .viewport {
-  perspective: clamp(290px, 47vw, 740px);
+  --focal-length: clamp(235px, 41vw, 670px);
+  perspective: var(--focal-length);
   perspective-origin: center 50%;
   touch-action: pan-y;
   background: radial-gradient(ellipse at center, #575b5d, #141719 65%, #040505);
@@ -89,6 +90,7 @@
   width: 0;
   height: 0;
   transform-style: preserve-3d;
+  transform: translateZ(var(--focal-length));
 }
 .scene > div { position: absolute; pointer-events: none; transform-origin: top left; }
 

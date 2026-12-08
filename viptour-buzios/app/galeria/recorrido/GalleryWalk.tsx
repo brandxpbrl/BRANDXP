@@ -5,16 +5,16 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { artworkImage, collections } from "@/lib/orbis-gallery";
-import { entrance, exhibits, hall, keepInside, restoreView, saveView, type View } from "./room";
+import { entrance, exhibits, hall, keepInside, restoreView, saveView, viewOfExhibit, type View } from "./room";
 import styles from "./walk.module.css";
 
-const keys: Record<string, string> = { w: "up", a: "left", s: "down", d: "right", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+const keys: Record<string, string> = { w: "up", a: "left", s: "down", d: "right", ArrowUp: "up", ArrowDown: "down", ArrowLeft: "turnLeft", ArrowRight: "turnRight" };
 const controls = [
-  { key: "up", icon: "↑", label: "Avanzar" },
-  { key: "left", icon: "←", label: "Mover a la izquierda" },
-  { key: "down", icon: "↓", label: "Retroceder" },
-  { key: "right", icon: "→", label: "Mover a la derecha" },
-];
+  { key: "up", icon: "↑", label: "Avanzar", distance: 140, degrees: 0 },
+  { key: "left", icon: "↶", label: "Girar a la izquierda", distance: 0, degrees: -22 },
+  { key: "down", icon: "↓", label: "Retroceder", distance: -140, degrees: 0 },
+  { key: "right", icon: "↷", label: "Girar a la derecha", distance: 0, degrees: 22 },
+] as const;
 
 const photos = [
   { slug: "the-nested-threshold", name: "preview", hitArea: "16% 6% 12% 65%" },
@@ -22,22 +22,24 @@ const photos = [
 ];
 const sharedVitrine = { name: "vitrina", hitArea: "12% 31% 10% 31%" };
 
-type Props = { resume: boolean; initialArtwork?: string; initialFreeWalk: boolean };
+type Props = { resume: boolean; initialArtwork?: string; initialFreeWalk: boolean; restoreWalk: boolean };
 
-export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }: Props) {
+export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk, restoreWalk }: Props) {
   const [active, setActive] = useState(resume);
   const [freeWalk, setFreeWalk] = useState(initialFreeWalk);
   const [fullscreen, setFullscreen] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const immersive = fullscreen || expanded;
   const page = useRef<HTMLElement>(null);
+  const initialExhibit = exhibits.find(({ art }) => art.slug === initialArtwork);
+  const initialView = initialExhibit ? viewOfExhibit(initialExhibit) : entrance;
   const [selected, setSelected] = useState(() => Math.max(0, exhibits.findIndex(({ art }) => art.slug === initialArtwork)));
   const { art: selectedArtwork } = exhibits[selected];
   const activePhoto = photos.find(photo => photo.slug === selectedArtwork.slug) ?? sharedVitrine;
   const artworkHref = `/galeria/${selectedArtwork.slug}?desde=foto`;
   const scene = useRef<HTMLDivElement>(null);
   const viewport = useRef<HTMLDivElement>(null);
-  const camera = useRef<View>(entrance);
+  const camera = useRef<View>(initialView);
   const destination = useRef<View | null>(null);
   const pressed = useRef(new Set<string>());
   const drag = useRef<{ id: number; start: number; previous: number; moved: boolean } | null>(null);
@@ -75,8 +77,8 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
   }
 
   useEffect(() => {
-    if (resume && initialFreeWalk) camera.current = restoreView();
-  }, [resume, initialFreeWalk]);
+    if (restoreWalk) camera.current = restoreView(initialExhibit ? viewOfExhibit(initialExhibit) : entrance);
+  }, [restoreWalk, initialExhibit]);
 
   useEffect(() => {
     if (!active) return;
@@ -120,7 +122,7 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
         }
       }
       const { x, z, yaw } = camera.current;
-      if (scene.current) scene.current.style.transform = `rotateY(${yaw}deg) translate3d(${-x}px, 0, ${z}px)`;
+      if (scene.current) scene.current.style.transform = `translateZ(var(--focal-length)) rotateY(${yaw}deg) translate3d(${-x}px, 0, ${z}px)`;
       frame = requestAnimationFrame(tick);
     }
 
@@ -141,10 +143,21 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
   }
 
   function approach(index: number) {
-    const { x, z } = exhibits[index];
     pressed.current.clear();
     setSelected(index);
-    destination.current = { x: x * 0.72, z: z - 310, yaw: Math.atan2(x * 0.28, 310) * 180 / Math.PI };
+    destination.current = viewOfExhibit(exhibits[index]);
+    viewport.current?.focus({ preventScroll: true });
+  }
+
+  function moveCamera(distance: number, degrees: number) {
+    const view = destination.current ?? camera.current;
+    const angle = view.yaw * Math.PI / 180;
+    destination.current = keepInside({
+      x: view.x + Math.sin(angle) * distance,
+      z: view.z + Math.cos(angle) * distance,
+      yaw: view.yaw + degrees,
+    });
+    viewport.current?.focus({ preventScroll: true });
   }
 
   return (
@@ -159,7 +172,7 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
           {active && <button className={styles.fullscreenButton} type="button" onClick={() => {
             if (!freeWalk) approach(selected);
             setFreeWalk(!freeWalk);
-          }}>{freeWalk ? "Vistas fotográficas" : "Recorrido libre 3D"}</button>}
+          }}>{freeWalk ? "Vistas fotográficas" : "Caminar por la sala"}</button>}
           <button className={styles.fullscreenButton} type="button" onClick={toggleFullscreen} aria-pressed={fullscreen || expanded}>
             {fullscreen || expanded ? "Salir de pantalla completa" : "Pantalla completa"}
           </button>
@@ -167,14 +180,14 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
       </header>
       {active && !freeWalk ? (
         <>
-          <p id="photo-help" className={styles.help}>Usá las flechas para recorrer la sala y tocá una vitrina para abrir la obra.</p>
+          <p id="photo-help" className={styles.help}>Pasá de una obra a otra con las flechas. Tocá la vitrina para abrir su ficha.</p>
           <div className={styles.photoViewport} ref={viewport} tabIndex={0}
             aria-label="Recorrido fotográfico" aria-describedby="photo-help"
             onKeyDown={event => {
               const key = keys[event.key] ?? keys[event.key.toLowerCase()];
               if (!key || event.altKey || event.ctrlKey || event.metaKey) return;
               event.preventDefault();
-              advancePhoto(key === "up" || key === "right" ? 1 : -1);
+              advancePhoto(key === "up" || key === "right" || key === "turnRight" ? 1 : -1);
               viewport.current?.focus({ preventScroll: true });
             }}>
             <div className={styles.photoScene}>
@@ -211,7 +224,7 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
         </>
       ) : active ? (
         <>
-          <p id="walk-help" className={styles.help}>Usá WASD o las flechas para caminar. Arrastrá para mirar. En el celular, tocá una vitrina para acercarte.</p>
+          <p id="walk-help" className={styles.help}>Usá WASD para caminar. Girá con ← y →, o arrastrá la vista. Tocá una vitrina para abrir la ficha.</p>
           <div
             className={styles.viewport}
             ref={viewport}
@@ -266,17 +279,11 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
                   prefetch={false}
                   aria-label={`Ver ${art.title}`}
                   style={{ transform: `translate3d(${x - 93}px, -105px, ${-z}px)` }}
-                  onPointerEnter={event => { if (event.pointerType === "mouse") setSelected(index); }}
                   onFocus={() => setSelected(index)}
                   onClick={event => {
                     if (suppressClick.current) {
                       event.preventDefault();
                       suppressClick.current = false;
-                      return;
-                    }
-                    if (!immersive && event.nativeEvent instanceof PointerEvent && event.nativeEvent.pointerType === "touch") {
-                      event.preventDefault();
-                      approach(index);
                       return;
                     }
                     saveView(camera.current);
@@ -293,38 +300,9 @@ export default function GalleryWalk({ resume, initialArtwork, initialFreeWalk }:
           </div>
           <div className={styles.panel}>
             <div className={styles.movement} aria-label="Controles de movimiento">
-              {controls.map(({ key, icon, label }) => {
-                const turn = immersive && (key === "left" || key === "right");
-                const action = turn ? (key === "left" ? "turnLeft" : "turnRight") : key;
-                return (
-                <button key={key} type="button" data-direction={key}
-                  aria-label={turn ? (key === "left" ? "Girar a la izquierda" : "Girar a la derecha") : label}
-                  onPointerDown={event => {
-                    event.currentTarget.setPointerCapture(event.pointerId);
-                    pressed.current.add(action);
-                  }}
-                  onPointerUp={() => pressed.current.delete(action)}
-                  onPointerCancel={() => pressed.current.delete(action)}
-                  onLostPointerCapture={() => pressed.current.delete(action)}
-                  onClick={event => {
-                    if (event.detail !== 0) return;
-                    const view = camera.current;
-                    if (turn) {
-                      destination.current = keepInside({ ...view, yaw: view.yaw + (key === "left" ? -22 : 22) });
-                      return;
-                    }
-                    const angle = view.yaw * Math.PI / 180;
-                    const forward = Number(key === "up") - Number(key === "down");
-                    const sideways = Number(key === "right") - Number(key === "left");
-                    destination.current = keepInside({
-                      ...view,
-                      x: view.x + (forward * Math.sin(angle) + sideways * Math.cos(angle)) * 100,
-                      z: view.z + (forward * Math.cos(angle) - sideways * Math.sin(angle)) * 100,
-                    });
-                  }}
-                >{turn ? (key === "left" ? "↶" : "↷") : icon}</button>
-                );
-              })}
+              {controls.map(({ key, icon, label, distance, degrees }) => (
+                <button key={key} type="button" data-direction={key} aria-label={label} onClick={() => moveCamera(distance, degrees)}>{icon}</button>
+              ))}
               {immersive && <button type="button" data-direction="exit" aria-label="Salir de pantalla completa" onClick={toggleFullscreen}>×</button>}
             </div>
             <label className={styles.selector}>Acercarse a

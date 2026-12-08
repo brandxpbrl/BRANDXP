@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 export default async function GalleryWalkPage({ searchParams }: { searchParams: Promise<{ volver?: string; obra?: string; modo?: string }> }) {
   const { volver, obra, modo } = await searchParams;
   const resume = volver === "1" || artworks.some(art => art.slug === obra);
-  const initialFreeWalk = volver === "1" && modo !== "foto";
-  return <GalleryWalk key={`${volver}/${obra}/${modo}`} resume={resume} initialArtwork={obra} initialFreeWalk={initialFreeWalk} />;
+  const initialFreeWalk = modo !== "foto";
+  return <GalleryWalk key={`${volver}/${obra}/${modo}`} resume={resume} initialArtwork={obra}
+    initialFreeWalk={initialFreeWalk} restoreWalk={volver === "1" && initialFreeWalk} />;
 }
