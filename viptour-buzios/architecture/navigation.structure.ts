@@ -7,6 +7,7 @@ export const navigationStructure = {
   navbar: {
     items: [
       { label: "Explore", href: "/#ecosystem" },
+      { label: "Galería", href: "/galeria" },
       { label: "Worlds", href: "/#everything" },
       { label: "Projects", href: "/projects" },
       { label: "About", href: "/about" },

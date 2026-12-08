@@ -1,0 +1,185 @@
+.room {
+  position: relative;
+  isolation: isolate;
+  background: #000;
+  color: #efe6d6;
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 100%, #46351e55 0%, transparent 42%),
+    linear-gradient(180deg, #11100e 0%, #070706 77%, #030303 78%, #090805 100%);
+}
+
+.stage::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  pointer-events: none;
+  background: conic-gradient(from 160deg at 50% 0%, transparent, #d8bb852a 17deg, #ffeecc3f 20deg, #d8bb852a 23deg, transparent 40deg);
+  mask-image: linear-gradient(#000, #000 64%, transparent 97%);
+}
+
+.frame {
+  width: min(100%, calc(var(--art-height) * var(--art-ratio) + 36px));
+  max-width: 100%;
+  margin-inline: auto;
+  border: 1px solid #96794e;
+  padding: clamp(8px, 1.5vw, 18px);
+  outline: 1px solid #6d5738;
+  outline-offset: 3px;
+  background: linear-gradient(135deg, #24211d, #080808 45%, #181611);
+  box-shadow: 0 24px 42px #000c, 0 0 30px #c8a57416;
+  transition: border-color 180ms ease;
+}
+
+.frame:hover {
+  border-color: #d3bb8b;
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border: 1px solid #4e3e27;
+  object-fit: contain;
+  background: #000;
+}
+
+.plate {
+  position: relative;
+  isolation: isolate;
+}
+
+.plate::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(153deg, transparent 24%, #c1a77a1f 49.7%, #e6d0aa42 50%, #c1a77a1f 50.3%, transparent 62%);
+}
+
+.showcase {
+  --glass-height: clamp(235px, 46vw, 355px);
+  --glass-depth: 16px;
+  position: relative;
+  display: grid;
+  min-height: calc(var(--glass-height) + 100px);
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px 32px 48px;
+  background:
+    radial-gradient(ellipse at 52% 85%, #ba9c6457, transparent 38%),
+    radial-gradient(ellipse at 71% 6%, #dfc69f3f, transparent 46%),
+    radial-gradient(ellipse at 50% 45%, #302b23, #0c0b0a 70%, #030303 96%);
+}
+
+.featured {
+  --glass-height: clamp(290px, 58svh, 560px);
+  --glass-depth: 23px;
+}
+
+.showcase::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: conic-gradient(from 175deg at 73% 0%, transparent, #ffebca56 18deg, transparent 42deg);
+  mask-image: linear-gradient(#000, #000 35%, transparent 86%);
+}
+
+.showcase::after {
+  position: absolute;
+  inset: 77% -15% -20%;
+  z-index: -1;
+  content: "";
+  background:
+    radial-gradient(ellipse at 50% 10%, #e2bd7666, transparent 48%),
+    repeating-linear-gradient(104deg, transparent 0 105px, #e3c89f15 106px 108px),
+    linear-gradient(#30281c, #030303 68%);
+  transform: perspective(220px) rotateX(26deg);
+  transform-origin: top;
+}
+
+.glass {
+  position: relative;
+  width: min(78%, 420px);
+  height: var(--glass-height);
+  transform: perspective(1000px) rotateY(-12deg);
+  box-shadow: 0 28px 45px #000a, 20px 34px 48px #d2a76535;
+  transition: filter 200ms ease;
+}
+
+.featured .glass {
+  width: min(70%, 510px);
+}
+
+.showcase:hover .glass {
+  filter: brightness(1.13);
+}
+
+.glass::before,
+.glass::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.glass::before {
+  top: 0;
+  left: 100%;
+  width: var(--glass-depth);
+  height: 100%;
+  transform: skewY(37deg);
+  transform-origin: left top;
+  border: 1px solid #cab28a80;
+  background: linear-gradient(90deg, #c8bca045, #3f332633);
+  box-shadow: inset -3px 0 7px #fff0bd45;
+}
+
+.glass::after {
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: calc(var(--glass-depth) * .6);
+  transform: skewX(38deg);
+  transform-origin: left bottom;
+  border: 1px solid #dfc59e80;
+  background: linear-gradient(110deg, #9b897635, #cbb48b80);
+}
+
+.glassFace {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #f0dfbaae;
+  padding: clamp(10px, 3vw, 32px);
+  background: radial-gradient(ellipse at 70% 15%, #7770635e, #12100fdf 72%);
+  box-shadow: inset 0 0 25px #f2d7af32, 0 0 10px #e8cd9845;
+}
+
+.glassFace img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.glassFace::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background:
+    linear-gradient(129deg, #fff4d429, transparent 35% 66%, #dcd0bb24 85%, transparent),
+    radial-gradient(ellipse at 95% 5%, #fff7e64d, transparent 35%);
+}

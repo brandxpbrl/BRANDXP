@@ -86,6 +86,15 @@ export default function MasterSolutionsGrid() {
             </div>
           </div>
 
+          <section className="pt-24">
+            <div className="rounded-2xl border border-[#96794e]/50 bg-[#080909] p-8 md:p-12">
+              <p className="text-xs uppercase tracking-[0.24em] text-[#ceb283]">Primera selección · Lanzamiento NFT en preparación</p>
+              <h2 className="mt-4 font-serif text-3xl text-[#efe6d6]">Galería ORBIS</h2>
+              <p className="mt-3 max-w-xl text-[#d0c8bb]">Obras digitales de Felipe Vallejo López, creadas con sus simuladores y de forma manual en Canva.</p>
+              <Link href="/galeria" className="mt-6 inline-block text-[#e0c293] underline underline-offset-4">Entrar a la galería</Link>
+            </div>
+          </section>
+
           <div className="pt-24">
             <div className="mb-10 text-center"><h2 className="text-2xl font-light uppercase tracking-[0.32em] md:text-3xl">Featured Worlds</h2></div>
             <div className="grid gap-5 lg:grid-cols-3">

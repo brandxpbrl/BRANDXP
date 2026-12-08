@@ -1,10 +1,13 @@
 import { MetadataRoute } from 'next';
 import { siteConfig } from '@/config/site';
 import { mellProducts } from '@/config/mell-stone.content';
+import { artworks } from '@/lib/orbis-gallery';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [
+    { url: `${siteConfig.url}/galeria` },
+    ...artworks.map(({ slug }) => ({ url: `${siteConfig.url}/galeria/${slug}` })),
     { url: 'https://www.riovibestransfer.com/ferinha-cultural', changeFrequency: 'weekly', priority: 0.8 },
     {
       url: siteConfig.url,
