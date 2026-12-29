@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     siteName: "ZAPT Delivery Búzios",
     title: "Delivery Búzios | ZAPT Delivery de Madrugada",
     description:
-      "Quando a maioria fecha, a ZAPT começa. Peça bebidas, lanches e combos em Búzios, das 23h às 04h.",
-  images: [{ url: "/zapt/hero.png", width: 1280, height: 1280, alt: "ZAPT Delivery Búzios durante a madrugada" }],
+      "Quando a maioria fecha, a ZAPT começa. Peça bebidas, lanches e combos em Búzios, das 23h às 05h.",
+  images: [{ url: "/zapt/estamos-abertos.webp", width: 2048, height: 2048, alt: "ZAPT Delivery Búzios durante a madrugada" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Delivery Búzios | ZAPT Delivery de Madrugada",
-    description: "Delivery de madrugada em Búzios, das 23h às 04h.",
-    images: ["/zapt/hero.png"],
+    description: "Delivery de madrugada em Búzios, das 23h às 05h.",
+    images: ["/zapt/estamos-abertos.webp"],
   },
 };
 
@@ -57,7 +57,7 @@ const jsonLd = {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
           opens: "23:00",
-          closes: "04:00",
+          closes: "05:00",
         },
       ],
     },

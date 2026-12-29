@@ -3,13 +3,13 @@
 import Image, { type StaticImageData } from "next/image";
 import { useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight, Clock3, Crown, MapPin, MessageCircle, Volume2, VolumeX, Zap } from "lucide-react";
-import hero from "@/images/ChatGPT Image 15 may 2026, 23_03_53.png";
+import hero from "@/public/zapt/estamos-abertos.webp";
 import delivery from "@/images/ChatGPT Image 15 may 2026, 05_44_13.png";
 import menu from "@/images/ChatGPT Image 15 may 2026, 05_05_50.png";
-import beers from "@/images/ChatGPT Image 15 may 2026, 05_05_44.png";
+import beers from "@/public/zapt/cardapio-cervezas.webp";
 import fastFood from "@/images/ChatGPT Image 15 may 2026, 05_17_50.png";
 import cigarettes from "@/images/ChatGPT Image 15 may 2026, 05_12_06.png";
-import drinks from "@/images/ChatGPT Image 15 may 2026, 21_14_19.png";
+import drinks from "@/public/zapt/cardapio-bebidas.webp";
 import combos from "@/images/ChatGPT Image 15 may 2026, 21_41_34.png";
 import dog from "@/images/ChatGPT Image 15 may 2026, 21_15_36.png";
 import zaptLogo from "@/images/zapt-logo-original.png";
@@ -69,10 +69,9 @@ export default function ZaptLanding() {
             <TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-button zapt-button--acid"><MessageCircle size={19} /> Pedir pelo WhatsApp <Zap size={16} /></span></TrackLink>
             <a className="zapt-button zapt-button--ghost" href="#cardapio">Ver cardápio <ArrowDown size={16} /></a>
           </div>
-          <div className="zapt-hero-meta"><span><Clock3 size={16} /> 23:00 — 04:00</span><span><MapPin size={16} /> Búzios — RJ</span></div>
+          <div className="zapt-hero-meta"><span><Clock3 size={16} /> 23:00 — 05:00</span><span><MapPin size={16} /> Búzios — RJ</span></div>
         </div>
-        <div className="zapt-hero-art"><Image src={hero} alt="ZAPT Delivery Búzios durante a madrugada" priority sizes="(max-width: 760px) 100vw, 52vw" /></div>
-        <div className="zapt-scribble">a noite<br /><b>começa aqui.</b></div>
+        <div className="zapt-hero-art"><TrackLink href={whatsapp} event="whatsapp_click"><Image src={hero} alt="ZAPT Delivery Búzios — estamos abertos. Pedidos pelo WhatsApp." priority sizes="(max-width: 760px) 100vw, 52vw" /></TrackLink></div>
       </section>
 
       <section className="zapt-cinema zapt-wrap" aria-labelledby="zapt-cinema-title">
@@ -80,14 +79,14 @@ export default function ZaptLanding() {
           <p className="zapt-eyebrow"><Zap size={15} /> A energia da madrugada</p>
           <h2 id="zapt-cinema-title">Não é só<br />delivery.<br /><em>É ZAPT.</em></h2>
           <p>A cidade desacelera. A fome aparece. A bebida acaba. É nesse momento que a ZAPT entra em cena.</p>
-          <div className="zapt-cinema-signature"><span>8 segundos</span><span>Búzios after dark</span><span>Delivery imediato</span></div>
+          <div className="zapt-cinema-signature"><span>10 segundos</span><span>Búzios after dark</span><span>Delivery imediato</span></div>
         </div>
         <div className="zapt-cinema-frame">
           <div className="zapt-cinema-glow" aria-hidden="true">
-            <video autoPlay loop muted playsInline preload="metadata"><source src="/zapt/zapt-cinematic.mp4" type="video/mp4" /></video>
+            <video autoPlay loop muted playsInline preload="metadata"><source src="/zapt/zapt-cinematic.mp4?v=20261229" type="video/mp4" /></video>
           </div>
           <video ref={videoRef} autoPlay loop muted playsInline preload="metadata" poster={hero.src}>
-            <source src="/zapt/zapt-cinematic.mp4" type="video/mp4" />
+            <source src="/zapt/zapt-cinematic.mp4?v=20261229" type="video/mp4" />
           </video>
           <button aria-label={videoMuted ? "Ativar som do vídeo" : "Desativar som do vídeo"} onClick={toggleVideoSound} type="button">
             {videoMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}{videoMuted ? "Ativar som" : "Desativar som"}
@@ -100,7 +99,7 @@ export default function ZaptLanding() {
         <p className="zapt-eyebrow">A cidade dorme. A gente entrega.</p>
         <h2>Tua noite não precisa acabar.</h2>
         <p className="zapt-section-lede">Bateu fome? Acabou a bebida? Precisa de gelo? A ZAPT leva a madrugada até você, com rapidez e atitude.</p>
-        <div className="zapt-proof-grid"><div><Zap /><b>Delivery de madrugada</b><span>Rápido como raio.</span></div><div><Clock3 /><b>Das 23h às 04h</b><span>Quando você mais precisa.</span></div><div><MapPin /><b>Búzios — RJ</b><span>A noite começa aqui.</span></div></div>
+        <div className="zapt-proof-grid"><div><Zap /><b>Delivery de madrugada</b><span>Rápido como raio.</span></div><div><Clock3 /><b>Das 23h às 05h</b><span>Quando você mais precisa.</span></div><div><MapPin /><b>Búzios — RJ</b><span>A noite começa aqui.</span></div></div>
       </section>
 
       <section className="zapt-menu zapt-wrap" id="cardapio">
@@ -150,11 +149,11 @@ export default function ZaptLanding() {
       <section className="zapt-local-seo zapt-wrap" aria-labelledby="zapt-local-title">
         <div className="zapt-local-seo-copy">
           <p className="zapt-eyebrow"><MapPin size={15} /> Búzios — RJ</p>
-          <h2 id="zapt-local-title">Delivery em Búzios<br /><em>das 23h às 04h.</em></h2>
+          <h2 id="zapt-local-title">Delivery em Búzios<br /><em>das 23h às 05h.</em></h2>
           <p>Procurando delivery em Búzios durante a madrugada? A ZAPT entrega lanches, bebidas, cervejas, gelo e combos para sua noite. Peça pelo WhatsApp e receba seu pedido em Búzios.</p>
         </div>
         <div className="zapt-local-seo-facts">
-          <span><Clock3 size={17} /> 23:00 — 04:00</span>
+          <span><Clock3 size={17} /> 23:00 — 05:00</span>
           <span><MapPin size={17} /> Armação dos Búzios · RJ · Brasil</span>
           <span><MessageCircle size={17} /> Pedidos pelo WhatsApp</span>
         </div>
@@ -175,7 +174,7 @@ export default function ZaptLanding() {
 
       <section className="zapt-final zapt-wrap"><div><p className="zapt-eyebrow"><Zap size={15} /> Tá esperando o quê?</p><h2>Bateu fome?<br />Ficou sem bebida?<br /><em>A ZAPT resolve.</em></h2></div><div className="zapt-final-card"><Image src={dog} alt="Hot dog Oh My Dog da ZAPT" sizes="(max-width: 760px) 100vw, 45vw" /><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-button zapt-button--acid"><MessageCircle size={19} /> Pedir agora no WhatsApp</span></TrackLink><small>+55 21 3955-0071 · Búzios — RJ</small></div></section>
 
-      <footer className="zapt-footer"><div className="zapt-logo"><Image src={zaptLogo} alt="ZAPT Delivery Búzios" /></div><div><b>Delivery de madrugada</b><span>23:00 — 04:00 · Búzios — Rio de Janeiro</span></div><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-footer-link">WhatsApp <ArrowUpRight size={16} /></span></TrackLink><small>© ZAPT Delivery Búzios</small></footer>
+      <footer className="zapt-footer"><div className="zapt-logo"><Image src={zaptLogo} alt="ZAPT Delivery Búzios" /></div><div><b>Delivery de madrugada</b><span>23:00 — 05:00 · Búzios — Rio de Janeiro</span></div><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-footer-link">WhatsApp <ArrowUpRight size={16} /></span></TrackLink><small>© ZAPT Delivery Búzios</small></footer>
       <a className="zapt-floating" href={whatsapp} onClick={() => window.dispatchEvent(new CustomEvent("zapt:whatsapp_click"))}><MessageCircle size={20} /> Pedir agora <Zap size={15} /></a>
     </main>
   );

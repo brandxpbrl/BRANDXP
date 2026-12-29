@@ -182,3 +182,12 @@
   .zapt-faq { padding-bottom: 78px; padding-top: 64px; }
   .zapt-faq-list summary { font-size: 13px; line-height: 1.35; padding-right: 8px; }
 }
+
+
+/* Keep the official square opening poster fully visible. */
+.zapt-hero-art { transform: none; }
+.zapt-hero-art a { display: block; }
+.zapt-hero-art img { display: block; mix-blend-mode: normal; }
+@media (max-width: 760px) {
+  .zapt-hero-art { order: -1; margin: 0; width: 100%; transform: none; }
+}
