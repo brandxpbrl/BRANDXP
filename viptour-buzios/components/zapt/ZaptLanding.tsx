@@ -15,8 +15,8 @@ import dog from "@/images/ChatGPT Image 15 may 2026, 21_15_36.png";
 import zaptLogo from "@/images/zapt-logo-original.png";
 import { zaptFaqItems } from "@/config/zapt-seo";
 
-const whatsapp = "https://wa.me/5522992430867?text=Ol%C3%A1%20ZAPT!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%E2%9A%A1";
-const comboWhatsapp = (name: string) => `https://wa.me/5522992430867?text=${encodeURIComponent(`Olá ZAPT! Quero pedir o ${name}.`)}`;
+const whatsapp = "https://wa.me/552139550071?text=Ol%C3%A1%20ZAPT!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido%20%E2%9A%A1";
+const comboWhatsapp = (name: string) => `https://wa.me/552139550071?text=${encodeURIComponent(`Olá ZAPT! Quero pedir o ${name}.`)}`;
 
 const menuSections: { label: string; eyebrow: string; image: StaticImageData }[] = [
   { label: "Bebidas", eyebrow: "Geladas e prontas", image: drinks },
@@ -173,7 +173,7 @@ export default function ZaptLanding() {
         </div>
       </section>
 
-      <section className="zapt-final zapt-wrap"><div><p className="zapt-eyebrow"><Zap size={15} /> Tá esperando o quê?</p><h2>Bateu fome?<br />Ficou sem bebida?<br /><em>A ZAPT resolve.</em></h2></div><div className="zapt-final-card"><Image src={dog} alt="Hot dog Oh My Dog da ZAPT" sizes="(max-width: 760px) 100vw, 45vw" /><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-button zapt-button--acid"><MessageCircle size={19} /> Pedir agora no WhatsApp</span></TrackLink><small>+55 22 99243-0867 · Búzios — RJ</small></div></section>
+      <section className="zapt-final zapt-wrap"><div><p className="zapt-eyebrow"><Zap size={15} /> Tá esperando o quê?</p><h2>Bateu fome?<br />Ficou sem bebida?<br /><em>A ZAPT resolve.</em></h2></div><div className="zapt-final-card"><Image src={dog} alt="Hot dog Oh My Dog da ZAPT" sizes="(max-width: 760px) 100vw, 45vw" /><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-button zapt-button--acid"><MessageCircle size={19} /> Pedir agora no WhatsApp</span></TrackLink><small>+55 21 3955-0071 · Búzios — RJ</small></div></section>
 
       <footer className="zapt-footer"><div className="zapt-logo"><Image src={zaptLogo} alt="ZAPT Delivery Búzios" /></div><div><b>Delivery de madrugada</b><span>23:00 — 04:00 · Búzios — Rio de Janeiro</span></div><TrackLink href={whatsapp} event="whatsapp_click"><span className="zapt-footer-link">WhatsApp <ArrowUpRight size={16} /></span></TrackLink><small>© ZAPT Delivery Búzios</small></footer>
       <a className="zapt-floating" href={whatsapp} onClick={() => window.dispatchEvent(new CustomEvent("zapt:whatsapp_click"))}><MessageCircle size={20} /> Pedir agora <Zap size={15} /></a>

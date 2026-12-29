@@ -45,7 +45,7 @@ const jsonLd = {
       name: "ZAPT Delivery Búzios",
       description: metadata.description,
       url: canonical,
-      telephone: "+55 22 99243-0867",
+      telephone: "+55 21 3955-0071",
       sameAs: ["https://www.instagram.com/zaptbuzios.delivery/"],
       areaServed: {
         "@type": "City",
