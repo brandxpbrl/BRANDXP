@@ -197,3 +197,11 @@
 @media (max-width: 760px) {
   .zapt-hero h1 { font-size: clamp(32px, 9.2vw, 62px); }
 }
+
+/* Menu category names must fit alongside the full-size cards. */
+.zapt-menu-stage aside { min-width: 0; }
+.zapt-menu-stage h3 { max-width: 100%; overflow-wrap: anywhere; line-height: 1.05; }
+@media (min-width: 761px) {
+  .zapt-menu-stage aside { padding: clamp(18px, 2.2vw, 32px); }
+  .zapt-menu-stage h3 { font-size: clamp(25px, 2.5vw, 36px); }
+}
