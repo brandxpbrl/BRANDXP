@@ -191,3 +191,9 @@
 @media (max-width: 760px) {
   .zapt-hero-art { order: -1; margin: 0; width: 100%; transform: none; }
 }
+
+/* Keep the heading inside its own column, without covering the flyer. */
+.zapt-hero h1 { font-size: clamp(32px, 4.5vw, 70px); }
+@media (max-width: 760px) {
+  .zapt-hero h1 { font-size: clamp(32px, 9.2vw, 62px); }
+}
