@@ -43,8 +43,17 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
   const counted = useRef("");
   const autoplay = useRef(false);
   const releases = [...new Map(tracks.map(t => [t.releaseId, t.release])).entries()];
-  const eps = releases.filter(([id]) => !id.startsWith("SINGLE-"));
-  const visibleReleases = releases.filter(([id]) => filter === "all" || filter === id || (filter === "singles" && id.startsWith("SINGLE-")));
+  const tanda1 = releases.filter(([id]) => /^RIE0\d+$/.test(id));
+  const tanda2 = releases.filter(([id]) => id.startsWith("RIE_MNF") || id.startsWith("RIE_EP_"));
+  const propuestas = releases.filter(([id]) => id.startsWith("RIEPROP-"));
+  const visibleReleases = releases.filter(([id]) =>
+    filter === "all" ||
+    filter === id ||
+    (filter === "tanda-1" && /^RIE0\d+$/.test(id)) ||
+    (filter === "tanda-2" && (id.startsWith("RIE_MNF") || id.startsWith("RIE_EP_"))) ||
+    (filter === "propuestas" && id.startsWith("RIEPROP-")) ||
+    (filter === "singles" && id.startsWith("SINGLE-"))
+  );
   const queueTracks = visibleReleases.flatMap(([id]) => tracks.filter(t => t.releaseId === id));
   const selected = tracks.find(t => t.id === active);
   const activeQueue = queueTracks.some(t => t.id === active) ? queueTracks : tracks;
@@ -240,8 +249,15 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
           <article><small>ESCUCHAS REGISTRADAS</small><strong>{tracks.reduce((sum, t) => sum + t.plays, 0)}</strong></article>
         </div>
         <div className="rie-filter"><label>Explorar catálogo <select value={filter} onChange={e => setFilter(e.target.value)}>
-          <option value="all">Todos los lanzamientos</option>{eps.map(([id, title]) => <option key={id} value={id}>{title}</option>)}
-          <option value="singles">Singles</option></select></label></div>
+          <option value="all">Todos los lanzamientos</option>
+          <option value="tanda-2">Tanda 02 · Cryogenic Resonance (UN DÍA MÁS)</option>
+          <option value="tanda-1">Tanda 01 · Catálogo Base (RIE001–006)</option>
+          <option value="propuestas">Archivo · Propuestas (Lab)</option>
+          <option value="singles">Singles</option>
+          {tanda2.length > 0 && <optgroup label="Tanda 02 · Cryogenic Resonance">{tanda2.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</optgroup>}
+          {tanda1.length > 0 && <optgroup label="Tanda 01 · Catálogo Base">{tanda1.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</optgroup>}
+          {propuestas.length > 0 && <optgroup label="Archivo · Propuestas">{propuestas.map(([id, title]) => <option key={id} value={id}>{title}</option>)}</optgroup>}
+        </select></label></div>
         {filter === "singles" && !releases.some(([id]) => id.startsWith("SINGLE-")) && <p className="rie-panel">Todavía no hay singles incorporados a esta sala.</p>}
         {visibleReleases.map(([id, title]) => <section className="rie-release" key={id}>
           <div className="rie-release-heading">{tracks.find(t => t.releaseId === id)?.hasCover
