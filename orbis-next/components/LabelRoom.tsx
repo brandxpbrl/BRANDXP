@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { RieElongatedWave, RieToroidalOrb, ensureAudioAnalyser } from "./RieSensorMonitor";
 
@@ -20,6 +21,7 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
   const [admin, setAdmin] = useState(initialAdmin);
   const [tracks, setTracks] = useState<Track[]>(initialTracks || []);
   const [error, setError] = useState("");
+  const [shareStatus, setShareStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [filter, setFilter] = useState("all");
   const [active, setActive] = useState("");
@@ -58,8 +60,7 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
     if (!r.ok) throw Error(data.error || "No se pudo cargar la sala");
     setName(data.name); setAdmin(!!data.admin); setTracks(data.tracks); setRequests(data.requests || []); setContacts(data.contacts || []);
   }
-  useEffect(() => { if (initialName && !initialTracks) refresh().catch(e => setError(e.message)); }, [initialName, initialTracks]);
-  useEffect(() => { if (initialAdmin) refresh().catch(e => setError(e.message)); }, [initialAdmin]);
+  useEffect(() => { if (!initialTracks || initialAdmin) refresh().catch(e => setError(e.message)); }, [initialTracks, initialAdmin]);
   useEffect(() => {
     const el = audio.current;
     if (!el) return;
@@ -97,8 +98,24 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
   async function login(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setBusy(true);
     const form = new FormData(e.currentTarget);
-    try { await post({ action: "login", name: form.get("name"), code: form.get("code"), adminCode: form.get("adminCode") }); await refresh(); }
+    try { await post({ action: "admin-login", name: form.get("name"), adminCode: form.get("adminCode") }); await refresh(); }
     catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+  async function shareRoom() {
+    const url = new URL("/label-room", window.location.origin).href;
+    try {
+      if (navigator.share) await navigator.share({ title: "R.I.E. Label Room", url });
+      else {
+        await navigator.clipboard.writeText(url);
+        setShareStatus("Enlace copiado.");
+      }
+    } catch (e) {
+      if (!(e instanceof Error) || e.name !== "AbortError") setShareStatus(url);
+    }
+  }
+  async function identify(form: HTMLFormElement) {
+    if (name) return;
+    await post({ action: "login", name: new FormData(form).get("name") });
   }
   async function action(kind: string, track: string, body?: string) {
     setError("");
@@ -140,7 +157,7 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
     catch (e) { setError((e as Error).message); }
   }
   async function visibility(t: Track) {
-    if (!t.hidden && !window.confirm("¿Ocultar este track a los invitados? Podrás restaurarlo desde tu acceso de desarrollador.")) return;
+    if (!t.hidden && !window.confirm("¿Ocultar este track del catálogo público? Podrás restaurarlo desde Administración.")) return;
     try {
       await post({ action: t.hidden ? "restore" : "hide", track: t.id });
       if (active === t.id) closePlayer();
@@ -154,40 +171,51 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
   async function requestWav(e: FormEvent<HTMLFormElement>) {
     e.preventDefault(); setError(""); setBusy(true); setSent(false);
     try {
+      await identify(e.currentTarget);
       await post({ action: "request-wav", email, tracks: chosen });
       setChosen([]); setSent(true);
-      if (admin) await refresh();
+      await refresh();
     } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
   }
-  return <main id="main" className="rie-room">
+  async function comment(e: FormEvent<HTMLFormElement>, track: string) {
+    e.preventDefault();
+    if (!draft.trim()) return;
+    setBusy(true); setError("");
+    try {
+      await identify(e.currentTarget);
+      await post({ action: "comment", track, body: draft, publicComment: true });
+      await refresh();
+      setDraft("");
+    } catch (e) { setError((e as Error).message); } finally { setBusy(false); }
+  }
+  return <main id="main" className="rie-room" lang="es">
     <div className="rie-wrap">
       <div className="rie-top"><div className="rie-brand"><img src="/label-art/rie-logo.webp" alt="R.I.E. — Resonance Interactive Evolution" />
-        <span>R.I.E. / PROOF OF RESONANCE</span></div><span className="rie-private">● PRIVATE ACCESS</span></div>
+        <span>R.I.E. / PROOF OF RESONANCE</span></div>
+        <div className="rie-top-actions">
+          <Link className="rie-buy" href="/rie-contact?purpose=buy-50-tracks" lang="en">BUY 50 TRACKS</Link>
+          <button type="button" onClick={shareRoom}>Compartir sala</button>
+        </div>
+      </div>
+      {shareStatus && <p role="status">{shareStatus}</p>}
       <section className="rie-hero">
-        <div><p className="rie-kicker">LABEL & PRODUCER PORTAL</p><h1>Private Listening Room</h1>
-          <p>Una sala de escucha privada para sellos y productores. Explorá el catálogo, escuchá previews y compartí tu opinión.</p></div>
+        <div><p className="rie-kicker">R.I.E. LABEL ROOM</p><h1>Sala de escucha de R.I.E.</h1>
+          <p>Explorá los EP de Resonance Interactive Evolution. Escuchá previews de música electrónica y seguí el sonido con el visualizador SensorField.</p></div>
         <div className="rie-field-art" aria-hidden="true"><img src="/label-art/field-hero.webp" alt="" /></div>
       </section>
       {error && <p role="alert" className="rie-error">{error}</p>}
-      {!name ? <section className="rie-panel rie-login">
-        <p className="rie-kicker">INVITATION ONLY</p><h2>Ingresar a la sala</h2>
-        <p>Usá el código de invitación que recibiste del equipo R.I.E.</p>
-        {!configured && <p>La sala todavía no está configurada.</p>}
-        <form onSubmit={login}><label>Nombre o sello<input name="name" required maxLength={80} autoComplete="name" /></label>
-          <label>Código de acceso<input name="code" type="password" required autoComplete="current-password" /></label>
-          <details><summary>Acceso de desarrollador</summary><label>Código de desarrollador<input name="adminCode" type="password" autoComplete="off" /></label></details>
-          <button disabled={busy || !configured}>Entrar a la sala →</button></form>
-      </section> : <>
-        <div className="rie-session"><span>Sesión privada · {name}{admin ? " · Developer" : ""}</span><button onClick={logout}>Cerrar sesión</button></div>
+      {name && <div className="rie-session"><span>{name}{admin ? " · Administración" : ""}</span><button onClick={logout}>Cerrar sesión</button></div>}
+      {(admin || chosen.length > 0) &&
         <section className="rie-panel rie-login">
           <p className="rie-kicker">WAV REQUEST</p><h2>Solicitar tracks en WAV</h2>
           <p>Marcá «Quiero WAV» en los tracks que te interesen y enviá tu email. El equipo R.I.E. podrá contactarte para enviártelos.</p>
           <form onSubmit={requestWav}>
+            {!name && <label>Nombre o sello<input name="name" required maxLength={80} autoComplete="name" /></label>}
             <label>Email de contacto<input type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} required maxLength={254} /></label>
-            <button disabled={busy || chosen.length === 0}>Enviar solicitud · {chosen.length} tracks</button>
+            <button disabled={busy || !configured || chosen.length === 0}>Enviar solicitud · {chosen.length} tracks</button>
           </form>
           {sent && <p role="status">Solicitud guardada. El equipo R.I.E. recibirá tu selección.</p>}
-        </section>
+        </section>}
         {admin && <section className="rie-panel">
           <p className="rie-kicker">DEVELOPER · PRIVADO</p><h2>Solicitudes WAV</h2>
           {!requests.length && <p>Aún no hay solicitudes.</p>}
@@ -224,16 +252,18 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
             <div className="rie-row"><button className="rie-play" onClick={() => select(t.id)} aria-label={(active === t.id && playing ? "Pausar " : "Reproducir ") + t.title}>
               {active === t.id && playing ? "Ⅱ" : "▶"}</button>
               <div className="rie-track-name"><small>{t.id} · {Math.floor(t.seconds / 60)}:{String(t.seconds % 60).padStart(2, "0")} PREVIEW</small><h3>{t.title}</h3></div>
-              <div className="rie-actions"><span>{t.plays} escuchas</span><button aria-pressed={t.liked} onClick={() => action(t.liked ? "unlike" : "like", t.id)}>{t.liked ? "♥" : "♡"} {t.likes}</button>
-                {!t.hidden && <button aria-pressed={chosen.includes(t.id)} onClick={() => toggleChoice(t.id)}>{chosen.includes(t.id) ? "✓ WAV elegido" : "Quiero WAV"}</button>}
+              <div className="rie-actions"><span>{t.plays} escuchas</span><button aria-pressed={t.liked} disabled={!configured} onClick={() => action(t.liked ? "unlike" : "like", t.id)}>{t.liked ? "♥" : "♡"} {t.likes}</button>
+                {!t.hidden && configured && <button aria-pressed={chosen.includes(t.id)} onClick={() => toggleChoice(t.id)}>{chosen.includes(t.id) ? "✓ WAV elegido" : "Quiero WAV"}</button>}
                 <button onClick={() => { setCommentTrack(commentTrack === t.id ? "" : t.id); setDraft(""); }}>Comentarios {t.comments.length}</button>
                 {admin && <button onClick={() => visibility(t)}>{t.hidden ? "Restaurar" : "Ocultar"}</button>}</div>
             </div>
             {commentTrack === t.id && <div className="rie-comments">
               {t.comments.map((c, i) => <p key={i}><b>{c.author}</b> · {c.body}</p>)}
-              <form onSubmit={async e => { e.preventDefault(); if (!draft.trim()) return; await action("comment", t.id, draft); setDraft(""); }}>
+              {configured && <form onSubmit={e => comment(e, t.id)}>
+                <p>Tu nombre y tu comentario serán públicos.</p>
+                {!name && <label>Nombre o alias<input name="name" required maxLength={80} autoComplete="nickname" /></label>}
                 <label>Tu comentario<textarea value={draft} onChange={e => setDraft(e.target.value)} maxLength={1000} required /></label>
-                <button>Publicar comentario</button></form></div>}
+                <button disabled={busy}>Publicar comentario</button></form>}</div>}
           </article>)}
         </section>)}
         <audio
@@ -260,7 +290,7 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
           onError={() => { if (active) setError("No se pudo cargar el preview"); }}
           onTimeUpdate={e => {
             setPosition(e.currentTarget.currentTime);
-            if (e.currentTarget.currentTime >= 10 && counted.current !== active && active) {
+            if (configured && e.currentTarget.currentTime >= 10 && counted.current !== active && active) {
               counted.current = active;
               action("play", active);
             }
@@ -378,8 +408,15 @@ export default function LabelRoom({ initialName, initialTracks, initialAdmin, co
             </div>
           </div>
         </div>}
-      </>}
-      <p className="rie-foot">R.I.E. · Material privado para evaluación profesional · Previews de 75 segundos</p>
+      <p className="rie-foot">R.I.E. · Previews de 75 segundos</p>
+      {!admin && configured && <details className="rie-login">
+        <summary>Administración</summary>
+        <form onSubmit={login}>
+          <label>Nombre<input name="name" required maxLength={80} autoComplete="username" /></label>
+          <label>Código de administración<input name="adminCode" type="password" required autoComplete="current-password" /></label>
+          <button disabled={busy}>Abrir administración</button>
+        </form>
+      </details>}
     </div>
   </main>;
 }
