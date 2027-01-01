@@ -8045,5 +8045,245 @@
         0.48
       ]
     }
+  },
+  {
+    "id": "RIE009-01",
+    "title": "R.I.E - V31 · Organum Fifth Cathedral Em",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "42aef21cb29a7b8b55bd5027a2d0ef25a95be63f68e7301dc6b1f1d499049bd6",
+    "previewSha256": "dc707f00336d2d3151410bb864088b2829fa15de67744313bc0899314a1460f6"
+  },
+  {
+    "id": "RIE009-02",
+    "title": "R.I.E - V32 · Enchiriadis Fourths Pulse Fm",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "856660a8235b6b21a50bdb19126cb6fc5715b57cf4c074194da8449af1eba2fb",
+    "previewSha256": "53b37c83a751f8ef10c5dd48a7cc0771b66674cd5b4f2e7d9d2fb5d6c6edd6de"
+  },
+  {
+    "id": "RIE009-03",
+    "title": "R.I.E - V33 · Open Fifth Vs Phrygian Am",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "da6911f27ea3f39623c1bb50540d48d5d661fcb6dc24cf72f169767e6e37462d",
+    "previewSha256": "2ca8be201faade70b84447c3fec83c3cfe1c30a678971592d5deaac14b607662"
+  },
+  {
+    "id": "RIE009-04",
+    "title": "R.I.E - V34 · Pythagorean String Ritual Dm",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "5d11ec1fff6388e9cc20cad5786d4bb4280c9e3812ed0ca0ad896e0577c83acd",
+    "previewSha256": "28d440f2163b81002accfa6c911db3b4d30822c821262b8f5c59ce864625b521"
+  },
+  {
+    "id": "RIE009-05",
+    "title": "R.I.E - V35 · Monastic Hypnosis 5Step Gm",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "75a50b739d89bb62c033f6fe5440fc86ded69f1f468f113824d69bbca3d04cf0",
+    "previewSha256": "9329822503bad705749082f5c4f2e93e311d9aafa091ebadeaedafa393f1b3a4"
+  },
+  {
+    "id": "RIE009-06",
+    "title": "R.I.E - V36 · Glow Friction Wavefold Am",
+    "releaseId": "RIE009",
+    "release": "Cryogenic Resonance Vol. 1 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "7e4645b93edae269bb31a12941d3a0ca90f1ca1a0c553f92ca008e6fb03efd45",
+    "previewSha256": "d119c652926ec1709b4d0b9acd0f867b2c2b9830053692a25034e4559d7afd81"
+  },
+  {
+    "id": "RIE010-01",
+    "title": "R.I.E - V37 · On Off Lazer Coil Fm",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "8996c9c5726b091acd61c13c3c7349e3830e5c528ad6cd966b3500eee0f6a524",
+    "previewSha256": "8461bf50f9e793cea3e5605e2a7493e59828912fee2d5b6111e541a525cc15f9"
+  },
+  {
+    "id": "RIE010-02",
+    "title": "R.I.E - V39 · Control Freak Sub Bite Cm",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "04a6c8177626178fe3f27dec563b3440e2c37063f1ff5327fde12afaec45dba4",
+    "previewSha256": "184bf783d30c0fa9540043a774c374f520b074a817937e4f814dcf09a5587a21"
+  },
+  {
+    "id": "RIE010-03",
+    "title": "R.I.E - V42 · Dark Reese Cathedral Dm",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "2b2e10312df601cffbd134c346104d8103e0d317b6ca66165bdf20b0691ef6cf",
+    "previewSha256": "b37b2bc6a3db94aea59bf00bdb0b0e8007bb110dee4b3d8c851a5c4a1ce8d53c"
+  },
+  {
+    "id": "RIE010-04",
+    "title": "R.I.E - V43 · Your Mind Ladder Riff Em",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "f50d6dde440a52a57130b870f9174b18228d80f724d8b6b7220b1d3dacd3be62",
+    "previewSha256": "c4c92ddb7952522e47b2024df90f2b8e87c69cb6c0d92f8bc0b6c66d8316bc2c"
+  },
+  {
+    "id": "RIE010-05",
+    "title": "R.I.E - V44 · Juno Pwm Midnight Drift Am",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "dafed04185df9bf332a93282c40f800b1b8b5f1baf7718cd6bfd67d468f67e2a",
+    "previewSha256": "719ec40c122142bce7de1a6a4eb398891a06b2ce3b7a6d76c13f2470bfcfb6f5"
+  },
+  {
+    "id": "RIE010-06",
+    "title": "R.I.E - V45 · Submerged Supersaw Veil Cm",
+    "releaseId": "RIE010",
+    "release": "Cryogenic Resonance Vol. 2 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "92e609d8f2a5c5318fd4fd3e93b5900eefbaad29fc80c6e2dd4804aa5ac31b2e",
+    "previewSha256": "ea5aa64a03403ddc3ca052c0c86ec86451f1d9b47f3579d90b9d9a612724a896"
+  },
+  {
+    "id": "RIE011-01",
+    "title": "R.I.E - V46 · Plucked Steel Monolith Em",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "9148417db073d9b3d4f9dc0633ab193aea677db58e815cc9544bf16e2b388e8f",
+    "previewSha256": "bdcd111d9c5a6cac4d3f583a976a0eb1a15b88ccb467c4889cd22ed29db4cb2c"
+  },
+  {
+    "id": "RIE011-02",
+    "title": "R.I.E - V47 · Copper Mallet 5Step Fm",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "fdfebcda9027408ebd8f13c9314d5d48669f84b39291b08a6385c702f056c43f",
+    "previewSha256": "c2885a43238139a2b350840f933478bd459997bd813cf25646304dd0b675bb2f"
+  },
+  {
+    "id": "RIE011-03",
+    "title": "R.I.E - V48 · Hollow Tube Afro Tech Dm",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "93a6943f24813c47ca75b0d6ade17cdb6bf0027ba768e5aeda5d05a0e6e8a49d",
+    "previewSha256": "4f6fac322ad733fd4ff71fb2d57442ee309c7788610c909929918366d0765dac"
+  },
+  {
+    "id": "RIE011-04",
+    "title": "R.I.E - V49 · Koto Tension Cyber Am",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "c7e5d05e34acbb664cae701593c8d0d68dc1edf11b81bca4d979c1b0fe35cbd6",
+    "previewSha256": "ae2b3b26247365ae0aa458d253e2b2bf89464538b9e25c5013a36f5faca6a084"
+  },
+  {
+    "id": "RIE011-05",
+    "title": "R.I.E - V50 · Ceramic Resonator Pulse Gm",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "1ba40032cb5ed696ce52f75bd82ac45c3d4c97f5792e463ae7e66c4f5f913e57",
+    "previewSha256": "514bd01b9e8036230203ee483f8e01a20daf458de1b9da40b6de24c01e645598"
+  },
+  {
+    "id": "RIE011-06",
+    "title": "R.I.E - V52 · Comb Resonator Tunnel Em",
+    "releaseId": "RIE011",
+    "release": "Cryogenic Resonance Vol. 3 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "a9eaadf111c2b889e5fdb9cb490c6ec164519b4dcccd7e825ef2cf8dc133bbf9",
+    "previewSha256": "8b68ae5943c737114ab191f69604f9307473fe758b9c525ab13c2b908fb55976"
+  },
+  {
+    "id": "RIE012-01",
+    "title": "R.I.E - V53 · Bbd Echo Sub Cavern Fm",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "f2a8578c1efb9b8ec94732e2f385f68c76d20705e89f7ff11d6aa14e7b076458",
+    "previewSha256": "d33f7a8830c03336e8d16c05bffa9caeb7aa458b4d57c2aa492ef3cb4f6b6a7e"
+  },
+  {
+    "id": "RIE012-02",
+    "title": "R.I.E - V54 · Phaser Chord Hypnosis Gm",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "0d1817a75e577f6935d36ce35c47bd8cf4ea218766002a949047b5fa91bc2848",
+    "previewSha256": "0145d00899b73108346ec52126f3fcc190a1955e0f95eed1baa9545fe2d479b0"
+  },
+  {
+    "id": "RIE012-03",
+    "title": "R.I.E - V55 · Spectral Dust Cavern Dm",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "b3094e6ae3deaf416e3d93fdf9d53aa140195ac7a167a9da6b4182c352b4a4f3",
+    "previewSha256": "be0655144429c53f18fd9ca312c4a4a48021881e310adfa054aeabf60acedaea"
+  },
+  {
+    "id": "RIE012-04",
+    "title": "R.I.E - V56 · Granular Formant Phantom Em",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "f1ccad4443a586742ae4d675d0f22d248031d3903d0dc1097b81d73a86f26854",
+    "previewSha256": "119cded8bf928fabb3174724c1433008ac5249086c17decc73e77fc667f7a3cc"
+  },
+  {
+    "id": "RIE012-05",
+    "title": "R.I.E - V57 · Onn Brain Hollow Circuit Fm",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "4f8741f58c71b4c779b1266c49e8021cdb6ff9781b89bbc754e418d31d703036",
+    "previewSha256": "1b4a4c06bc5fdf960765e2948c401ceeb919ec7c7443e49d0847f4f427458d3b"
+  },
+  {
+    "id": "RIE012-06",
+    "title": "R.I.E - V59 · Granular Piano Ghost 3 2 Dm",
+    "releaseId": "RIE012",
+    "release": "Cryogenic Resonance Vol. 4 EP",
+    "seconds": 75,
+    "startSeconds": 30,
+    "sourceSha256": "26181bb909bbe1f350781dee8dca830b3016f1f545e5267efdc7329c74918119",
+    "previewSha256": "dee682a2bf3efe5b032064a5c8ddafd2d833b1db87082b3e55c9b84d6eb83b59"
   }
 ]
